@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A sourced infographic on how GPT-4 affected different knowledge-work tasks in a field experiment.">
+  <title>GPT-4's Effects Depended on the Task | Human Artifact</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: oklch(26% 0.033 255);
+      background: oklch(95% 0.014 86);
+      --paper: oklch(99% 0.008 86);
+      --ink: oklch(26% 0.033 255);
+      --green: oklch(34% 0.04 181);
+      --rust: oklch(50% 0.10 47);
+      --muted: oklch(43% 0.026 75);
+      --rule: oklch(84% 0.022 81);
+      --track: oklch(92% 0.012 84);
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: oklch(95% 0.014 86);
+    }
+
+    a { color: var(--green); text-underline-offset: 0.18em; }
+    a:hover { color: var(--rust); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+
+    .page {
+      width: min(72rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: clamp(1.1rem, 4vw, 3.5rem) 0 3rem;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .topline a { font-size: 0.9rem; letter-spacing: 0; text-transform: none; }
+
+    .intro {
+      max-width: 68ch;
+      padding: clamp(2.5rem, 7vw, 5.5rem) 0 2rem;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.8rem;
+      color: var(--rust);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { font-family: var(--serif); }
+
+    h1 {
+      max-width: 26ch;
+      margin: 0;
+      color: var(--green);
+      font-size: clamp(2.55rem, 5.6vw, 4rem);
+      font-weight: 500;
+      letter-spacing: -0.045em;
+      line-height: 0.99;
+    }
+
+    .dek {
+      max-width: 65ch;
+      margin: 1.4rem 0 0;
+      font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+      line-height: 1.55;
+    }
+
+    .question {
+      margin: 1rem 0 2.5rem;
+      padding: 1.15rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .question p {
+      margin: 0;
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.8vw, 2rem);
+      line-height: 1.2;
+    }
+
+    .outcomes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    .outcome {
+      min-width: 0;
+      padding: clamp(1.1rem, 2.3vw, 1.8rem);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+    }
+
+    .outcome-label {
+      margin: 0 0 0.7rem;
+      color: var(--rust);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .outcome h2 {
+      margin: 0;
+      color: var(--green);
+      font-size: clamp(1.45rem, 2.5vw, 2rem);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+
+    .outcome-intro {
+      min-height: 4.8em;
+      margin: 0.8rem 0 1.1rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(7rem, 0.9fr) minmax(5rem, 1.7fr) 3.5rem;
+      gap: 0.45rem 0.7rem;
+      align-items: center;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 0.9rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .bar-row { font-size: 0.85rem; }
+    .condition { line-height: 1.25; }
+    .track {
+      height: 0.7rem;
+      overflow: hidden;
+      background: var(--track);
+      border-radius: 999px;
+    }
+
+    .fill {
+      display: block;
+      width: var(--rate);
+      height: 100%;
+      background: var(--fill);
+      border-radius: inherit;
+    }
+
+    .control { --fill: var(--muted); }
+    .gpt { --fill: var(--green); }
+    .overview { --fill: var(--rust); }
+    .rate { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+
+    .sample-note {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .source {
+      margin-top: 2rem;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .source summary {
+      padding: 1rem 0;
+      color: var(--green);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .source-body {
+      max-width: 72ch;
+      padding: 0 0 1.25rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .source-body p { margin: 0.65rem 0; }
+    .source-body cite { color: var(--ink); font-style: normal; }
+
+    .citation {
+      max-width: 72ch;
+      margin: 1.1rem 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .citation cite { color: var(--ink); font-style: normal; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer p { margin: 0; }
+
+    @media (max-width: 760px) {
+      .outcomes { grid-template-columns: 1fr; }
+      .outcome-intro { min-height: 0; }
+      .footer { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 420px) {
+      .page { width: min(100% - 1.25rem, 72rem); }
+      .topline { align-items: flex-start; flex-direction: column; gap: 0.4rem; }
+      .outcome { padding: 1rem 0.8rem; }
+      .bar-row { grid-template-columns: minmax(6.4rem, 0.9fr) minmax(4rem, 1.5fr) 3.1rem; gap: 0.35rem 0.5rem; }
+      .bar-row { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="topline" aria-label="Artifact navigation">
+      <span>Human Artifact</span>
+      <a href="index.html">Back to the project</a>
+    </nav>
+
+    <header class="intro">
+      <p class="eyebrow">AI and human judgment</p>
+      <h1>GPT-4's effects depended on the task.</h1>
+      <p class="dek">A field experiment tested GPT-4 on two kinds of consulting work.</p>
+    </header>
+
+    <section class="question" aria-label="The question behind this infographic">
+      <p>When should I trust AI with a task?</p>
+    </section>
+
+    <section class="outcomes" aria-label="The study's two task settings">
+      <article class="outcome" aria-labelledby="within-title">
+        <p class="outcome-label">Within the tested range</p>
+        <h2 id="within-title">More subtasks completed</h2>
+        <p class="outcome-intro">Across 18 consulting tasks the researchers placed within GPT-4's capabilities, participants with AI completed a larger share.</p>
+        <figure aria-labelledby="within-title within-caption">
+          <ol class="bar-list" aria-label="Share of 18 subtasks completed">
+            <li class="bar-row control">
+              <span class="condition">No AI</span>
+              <span class="track" aria-hidden="true"><span class="fill" style="--rate:82%"></span></span>
+              <strong class="rate">82%</strong>
+            </li>
+            <li class="bar-row gpt">
+              <span class="condition">GPT-4</span>
+              <span class="track" aria-hidden="true"><span class="fill" style="--rate:91%"></span></span>
+              <strong class="rate">91%</strong>
+            </li>
+            <li class="bar-row overview">
+              <span class="condition">GPT-4 + overview</span>
+              <span class="track" aria-hidden="true"><span class="fill" style="--rate:93%"></span></span>
+              <strong class="rate">93%</strong>
+            </li>
+          </ol>
+          <figcaption id="within-caption" class="sample-note">Percent of 18 subtasks completed · 385 participants · values rounded</figcaption>
+        </figure>
+      </article>
+
+      <article class="outcome" aria-labelledby="outside-title">
+        <p class="outcome-label">Outside the tested range</p>
+        <h2 id="outside-title">Fewer recommendations correct</h2>
+        <p class="outcome-intro">On one complex strategy task that required combining spreadsheet data with interview details, AI groups were less often correct.</p>
+        <figure aria-labelledby="outside-title outside-caption">
+          <ol class="bar-list" aria-label="Share of strategic recommendations that were correct">
+            <li class="bar-row control">
+              <span class="condition">No AI</span>
+              <span class="track" aria-hidden="true"><span class="fill" style="--rate:84.5%"></span></span>
+              <strong class="rate">85%</strong>
+            </li>
+            <li class="bar-row gpt">
+              <span class="condition">GPT-4</span>
+              <span class="track" aria-hidden="true"><span class="fill" style="--rate:70.6%"></span></span>
+              <strong class="rate">71%</strong>
+            </li>
+            <li class="bar-row overview">
+              <span class="condition">GPT-4 + overview</span>
+              <span class="track" aria-hidden="true"><span class="fill" style="--rate:60%"></span></span>
+              <strong class="rate">60%</strong>
+            </li>
+          </ol>
+          <figcaption id="outside-caption" class="sample-note">Percent of recommendations correct · 373 participants · values rounded</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <p class="citation">Source: <cite>Dell’Acqua et al., “Navigating the Jagged Technological Frontier,” <i>Organization Science</i>, published online March 11, 2026.</cite> <a href="https://doi.org/10.1287/orsc.2025.21838">Read the study and tables</a>.</p>
+
+    <details class="source">
+      <summary>Study design and limits</summary>
+      <div class="source-body">
+        <p>The preregistered experiment assigned 758 knowledge workers to no-AI, GPT-4, or GPT-4-plus-overview conditions. The first setting included 18 creative, analytical, writing, and persuasion tasks. The second used a complex consulting-style recommendation task. The groups shown here are the study's reported averages.</p>
+        <p>The researchers worked with Boston Consulting Group to design the tasks. This is evidence about GPT-4 and these consulting-style exercises, not a rule for every model, job, or task. AI systems and their capabilities continue to change.</p>
+      </div>
+    </details>
+
+    <footer class="footer">
+      <p>A Human Artifact about technology, time, and human agency.</p>
+    </footer>
+  </main>
+</body>
+</html>
