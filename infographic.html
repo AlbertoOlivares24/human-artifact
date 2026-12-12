@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -243,6 +243,29 @@
       .bar-row { grid-template-columns: minmax(6.4rem, 0.9fr) minmax(4rem, 1.5fr) 3.1rem; gap: 0.35rem 0.5rem; }
       .bar-row { font-size: 0.8rem; }
     }
+  
+    .task-fit { margin: 0 0 2.5rem; padding: clamp(1.2rem, 3vw, 2rem); background: var(--paper); border: 1px solid var(--rule); }
+    .task-fit h2 { margin: 0; color: var(--green); font-size: clamp(1.5rem, 3vw, 2.15rem); font-weight: 500; line-height: 1.12; }
+    .task-fit-intro { max-width: 60ch; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+    .task-choices, .condition-choices { display:flex; flex-wrap:wrap; gap:.6rem; margin:1rem 0; }
+    .task-choice, .condition-choice { border:1px solid var(--rule); background:transparent; color:var(--ink); padding:.7rem .9rem; text-align:left; font:inherit; cursor:pointer; }
+    .task-choice[aria-pressed=true], .condition-choice[aria-pressed=true] { background:var(--green); border-color:var(--green); color:white; }
+    .task-choice:focus-visible, .condition-choice:focus-visible { outline:3px solid var(--rust); outline-offset:3px; }
+    .condition-choice { font-size:.9rem; }
+    .task-result { min-height:5.5rem; margin-top:1rem; padding:1rem; background:var(--track); border-left:3px solid var(--rust); line-height:1.6; }
+    .task-result strong { color:var(--green); font-family:var(--serif); font-size:1.4rem; }
+    .task-result p { margin:.3rem 0; }
+    .task-question { margin:1.2rem 0 .4rem; font-family:var(--serif); color:var(--green); font-size:1.25rem; }
+    .human-checkpoint { margin-top:1.6rem; padding-top:1.3rem; border-top:1px solid var(--rule); }
+    .checkpoint-choice { border:1px solid var(--rule); background:transparent; color:var(--ink); padding:.65rem .8rem; font:inherit; font-size:.88rem; cursor:pointer; }
+    .checkpoint-choice[aria-pressed=true] { background:var(--rust); border-color:var(--rust); color:white; }
+    .checkpoint-choice:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+    .values-note { display:grid; grid-template-columns:minmax(10rem,.7fr) 1.5fr; gap:1.2rem; margin:2rem 0 0; padding:1.3rem 0; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+    .values-note h2 { margin:0; color:var(--rust); font:700 .8rem/1.5 Arial,Helvetica,sans-serif; letter-spacing:.1em; text-transform:uppercase; }
+    .values-note p { margin:0; color:var(--green); font:500 clamp(1.2rem,2.3vw,1.7rem)/1.35 var(--serif); }
+    .values-note small { display:block; margin-top:.55rem; color:var(--muted); font: .85rem/1.6 Arial,Helvetica,sans-serif; }
+    @media (max-width:760px) { .values-note { grid-template-columns:1fr; gap:.35rem; } }
+
   </style>
 </head>
 <body>
@@ -260,6 +283,34 @@
 
     <section class="question" aria-label="The question behind this infographic">
       <p>When should I trust AI with a task?</p>
+    </section>
+
+    <section class="task-fit" aria-labelledby="task-fit-title">
+      <p class="eyebrow">Explore the evidence</p>
+      <h2 id="task-fit-title">Would you bring AI into this task?</h2>
+      <p class="task-fit-intro">Choose a task from the experiment, then compare three conditions. The numbers show what happened in this study, not a guarantee for every person or model.</p>
+      <div class="task-choices" role="group" aria-label="Choose a task">
+        <button class="task-choice" type="button" data-task="within" aria-pressed="true">Creative, analytical, writing, or persuasion tasks</button>
+        <button class="task-choice" type="button" data-task="outside" aria-pressed="false">A complex consulting recommendation</button>
+      </div>
+      <p class="task-question" id="condition-question">Which condition would you choose?</p>
+      <div class="condition-choices" role="group" aria-label="Choose a work condition">
+        <button class="condition-choice" type="button" data-condition="control" aria-pressed="true">No AI</button>
+        <button class="condition-choice" type="button" data-condition="gpt" aria-pressed="false">GPT-4</button>
+        <button class="condition-choice" type="button" data-condition="overview" aria-pressed="false">GPT-4 + capability overview</button>
+      </div>
+      <div class="task-result" id="task-result" aria-live="polite"></div>
+      <p class="sample-note">The experiment compared group averages. Your own skill, the task details, and the cost of an error still matter.</p>
+      <div class="human-checkpoint">
+        <p class="eyebrow">Keep a human checkpoint</p>
+        <p class="task-question">What would you keep in your hands?</p>
+        <div class="condition-choices" role="group" aria-label="Choose a human judgment checkpoint">
+          <button class="checkpoint-choice" type="button" data-checkpoint="frame" aria-pressed="false">Frame the question</button>
+          <button class="checkpoint-choice" type="button" data-checkpoint="verify" aria-pressed="true">Verify the answer</button>
+          <button class="checkpoint-choice" type="button" data-checkpoint="own" aria-pressed="false">Own the decision</button>
+        </div>
+        <div class="task-result" id="checkpoint-result" aria-live="polite"></div>
+      </div>
     </section>
 
     <section class="outcomes" aria-label="The study's two task settings">
@@ -316,6 +367,11 @@
       </article>
     </section>
 
+    <aside class="values-note" aria-labelledby="values-title">
+      <h2 id="values-title">What the numbers can't decide</h2>
+      <p>Who sets the goal, defines a good answer, and carries the consequences?<small>The study measures task completion and correctness. Those numbers cannot settle questions of values or authority.</small></p>
+    </aside>
+
     <p class="citation">Source: <cite>Dell’Acqua et al., “Navigating the Jagged Technological Frontier,” <i>Organization Science</i>, published online March 11, 2026.</cite> <a href="https://doi.org/10.1287/orsc.2025.21838">Read the study and tables</a>.</p>
 
     <details class="source">
@@ -330,5 +386,9 @@
       <p>A Human Artifact about technology, time, and human agency.</p>
     </footer>
   </main>
+
+  <script src="task-fit.js" defer></script>
+
 </body>
 </html>
+
