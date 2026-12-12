@@ -1,75 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alberto's Human Artifact</title>
-  <style>
-    :root {
-      color-scheme: light;
-      font-family: Georgia, serif;
-      color: #1f2937;
-      background: #f5f1e8;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-    }
-
-    main {
-      width: min(680px, calc(100% - 2rem));
-      padding: 3rem;
-      background: #fffdf8;
-      border: 1px solid #d8cfbf;
-      box-shadow: 0 12px 32px rgba(45, 38, 27, 0.1);
-    }
-
-    h1 {
-      margin-top: 0;
-      color: #263f3b;
-    }
-
-    p {
-      line-height: 1.7;
-    }
-
-    .artifact-link {
-      display: inline-block;
-      margin-top: 0.7rem;
-      padding-bottom: 0.2rem;
-      border-bottom: 2px solid #8a4b2a;
-      color: #263f3b;
-      font-weight: 700;
-      text-decoration: none;
-      text-underline-offset: 0.18em;
-    }
-
-    .artifact-link:hover,
-    .artifact-link:focus-visible {
-      color: #8a4b2a;
-      text-decoration: underline;
-    }
-
-    .label {
-      color: #8a4b2a;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-  </style>
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="description" content="An interactive map about songs, memory, and the limits of what we can know about one another.">
+  <title>Soundtrack of a Life — Human Artifact</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <main>
-    <p class="label">Human Artifact</p>
-    <h1>How Humans and Technology Work Together</h1>
-    <p>Welcome to my Human Artifact for Honors Seminar V: Aesthetics, Values, and Authority.</p>
-    <p>This project explores how people and technology can work together, especially how technological progress can change the time we have to think, create, and reflect on our lives.</p>
-    <p>Explore the interactive evidence: GPT-4 improved average performance on some tested tasks and reduced accuracy on another. The difference raises a question about where human judgment belongs.</p>
-    <p><a class="artifact-link" href="infographic.html">Explore the interactive study: When GPT-4 helps, and when it doesn't</a></p>
+  <header class="topbar">
+    <a class="wordmark" href="#top"><span class="mark">◉</span> FIELD NOTES <span class="slash">/</span> HUMAN ARTIFACT</a>
+    <a class="toplink" href="#about">About this project <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <p class="eyebrow">A small atlas of sound and remembering</p>
+      <h1>Soundtrack<br><em>of a life.</em></h1>
+      <div class="intro-bottom">
+        <p class="lede">A song can hold a place, a person, or a version of you. Explore the moments people hear inside music, while remembering that one note can never tell a whole story.</p>
+        <p class="edition">AN INTERACTIVE HUMAN ARTIFACT<br>SONG · MEMORY · MEANING</p>
+      </div>
+    </section>
+
+    <section class="map-section" aria-labelledby="map-title">
+      <div class="section-head">
+        <div><p class="eyebrow">01 / Explore</p><h2 id="map-title">A map is never the whole memory.</h2></div>
+        <div class="privacy-note"><span class="privacy-dot"></span><span>Sample notes are fictional.<br>Your notes stay in this tab.</span></div>
+      </div>
+      <p class="map-hint">Choose a note to open it. Filter by a memory thread. Dotted lines are associations made for this map, not proof that two people feel the same thing.</p>
+      <div class="filters" role="group" aria-label="Filter memories by theme">
+        <button class="filter active" data-filter="all" aria-pressed="true">All notes <span>06</span></button>
+        <button class="filter" data-filter="place" aria-pressed="false">Place</button>
+        <button class="filter" data-filter="people" aria-pressed="false">People</button>
+        <button class="filter" data-filter="change" aria-pressed="false">Change</button>
+        <button class="filter" data-filter="ordinary" aria-pressed="false">Ordinary days</button>
+      </div>
+      <div class="map-shell">
+        <div class="map-canvas" id="map" aria-label="Interactive map of fictional song memories">
+          <svg class="connections" id="connections" aria-hidden="true"></svg>
+          <div class="map-label label-north">THE LONG WAY HOME</div>
+          <div class="map-label label-east">PEOPLE WHO STAY</div>
+          <div class="map-label label-south">BEFORE / AFTER</div>
+          <div class="map-label label-west">SMALL HOURS</div>
+          <div id="nodes"></div>
+          <div class="map-coordinates">MEMORY IS NOT A STRAIGHT LINE <span>— — —</span> 01:08 AM</div>
+        </div>
+        <aside class="detail-panel" id="detail" aria-live="polite">
+          <p class="eyebrow">A note from the map</p>
+          <p class="detail-prompt">Select one of the notes<br>to see what it holds.</p>
+          <div class="detail-rule"></div>
+          <p class="detail-foot">The sample notes are fictional. They can suggest a moment; they cannot explain the person who imagined it.</p>
+        </aside>
+      </div>
+      <div class="map-legend"><span><i class="legend-node"></i> an illustrative memory</span><span><i class="legend-line"></i> a map association</span><span class="legend-count" id="note-count">6 sample notes</span></div>
+    </section>
+
+    <section class="make-section" id="make" aria-labelledby="make-title">
+      <div class="make-copy"><p class="eyebrow">02 / Add your own</p><h2 id="make-title">What does a song<br><em>bring back?</em></h2><p>You choose what to include. A title, a few words, or just a feeling is enough. Avoid names and identifying details.</p><p class="privacy-copy">This is a private interaction with this page: your note is not sent or saved. It disappears when you leave or refresh.</p></div>
+      <form id="memory-form" class="memory-form">
+        <label for="song">Song or sound <span>required</span></label>
+        <input id="song" name="song" maxlength="70" placeholder="A title, a song, a sound..." required>
+        <label for="moment">What comes back to you? <span>optional</span></label>
+        <textarea id="moment" name="moment" maxlength="220" rows="3" placeholder="A place, a person, an ordinary Tuesday..."></textarea>
+        <div class="form-row">
+          <div><label for="theme">Memory thread</label><select id="theme" name="theme"><option value="place">Place</option><option value="people">People</option><option value="change">Change</option><option value="ordinary">Ordinary days</option></select></div>
+          <div><label for="color">Choose a color</label><select id="color" name="color"><option value="coral">Warm coral</option><option value="blue">Rain blue</option><option value="gold">Late sun</option><option value="green">Quiet green</option></select></div>
+        </div>
+        <button class="add-button" type="submit">Add a note to this map <span aria-hidden="true">↗</span></button>
+        <button class="clear-button" id="clear-notes" type="button" hidden>Clear my notes</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="reflection" id="about">
+      <div class="reflection-mark">“</div>
+      <div><p class="eyebrow">03 / The human part</p><blockquote>A map can show where memories touch. It cannot tell you what they mean.</blockquote><p class="reflection-note">A song may be familiar to many people; the memory attached to it belongs to one person's experience. This map invites curiosity without pretending a short note explains a whole person. There are no public replies here. The listener decides what to share, and the reader does not get to complete someone else's story.</p></div>
+    </section>
+
+    <footer><span>SOUNDTRACK OF A LIFE</span><span>MADE TO BE EXPLORED, NOT EXPLAINED</span><a href="#top">Back to top ↑</a></footer>
   </main>
 </body>
 </html>
-
